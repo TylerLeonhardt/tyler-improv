@@ -1,0 +1,59 @@
+---
+import "../styles/global.css";
+import displayFont from "@fontsource-variable/playfair-display/files/playfair-display-latin-wght-normal.woff2?url";
+import bodyFont from "@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-normal.woff2?url";
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<title>Page not found · Tyler Leonhardt</title>
+		<meta name="robots" content="noindex" />
+		<meta name="theme-color" content="#f8f7f3" />
+		<link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
+		<link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+	</head>
+	<body>
+		<a class="skip-link" href="#main">Skip to content</a>
+		<main id="main" class="frame not-found" tabindex="-1">
+			<p class="eyebrow">404 / Not found</p>
+			<h1>Page not found</h1>
+			<p class="not-found-description">This page or calendar file is no longer available, or the link is incorrect.</p>
+			<a class="btn-primary not-found-home" href="/">Back to home</a>
+		</main>
+		<footer class="site-footer frame">
+			<p class="footer-name">Tyler Leonhardt</p>
+			<div class="footer-links">
+				<a href="/#shows">Upcoming shows</a>
+				<a href="/shows.ics">Calendar feed</a>
+			</div>
+		</footer>
+	</body>
+</html>
+
+<style>
+	.not-found {
+		padding-block: clamp(3.5rem, 10vw, 7rem);
+	}
+
+	.not-found h1 {
+		font-size: clamp(2.75rem, 8vw, 5.875rem);
+	}
+
+	.not-found-description {
+		max-width: 32rem;
+		margin-block: 1.5rem 2rem;
+		color: var(--muted);
+	}
+
+	.not-found-home {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		padding-block: 0.75rem;
+		font-weight: 600;
+	}
+</style>
