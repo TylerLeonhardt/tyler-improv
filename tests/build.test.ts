@@ -28,6 +28,8 @@ describe("deployable static site", () => {
 		expect(page).toMatch(/<a[^>]*href="\/"[^>]*>Back to home<\/a>/);
 		expect(page).toContain('name="viewport"');
 		expect(page).not.toContain("BEGIN:VCALENDAR");
+		// Pages applies URL-matched headers even when serving the HTML 404 document.
+		expect(read("_headers")).not.toMatch(/Content-Type:\s*text\/calendar/i);
 		expect(existsSync(join(directory, "shows/2026-11-27-1930-comedysportz-rec-league-vs-the-pros.ics"))).toBe(false);
 		expect(existsSync(join(directory, "does-not-exist"))).toBe(false);
 		for (const [, asset] of page.matchAll(/(?:href|src)="(\/_astro\/[^"]+)"/g)) {

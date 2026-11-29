@@ -45,6 +45,19 @@ SHA. A push-triggered deployment has trigger type `github:push`. The merge
 commit's Cloudflare Pages check links to its deployment; a PR check may only
 prove that a preview is healthy.
 
+If `cf` is unavailable or denied, do not retry it or attempt unattended login.
+Read the check runs for the **merge SHA**, not the PR head:
+
+```bash
+gh api repos/TylerLeonhardt/tyler-improv/commits/<merge-sha>/check-runs \
+  --jq '.check_runs[] | select(.name == "Cloudflare Pages") | {head_sha,status,conclusion,details_url,output}'
+```
+
+Wait for `status: completed` and `conclusion: success`, and confirm `head_sha`
+matches the merge SHA. The output links to the deployment URL. Combine this
+commit-specific deployment evidence with curl against the primary hostname;
+without `cf`, the canonical deployment's API environment/status remains unverified.
+
 4. Verify the public outputs:
 
 ```bash
@@ -59,6 +72,44 @@ working Tickets links, and calendar entries. Past shows remain collapsed.
 Check canonical and OG URLs and calendar subscription links use the real public
 hostname. For visual changes, inspect served CSS/assets and capture live phone
 and desktop PNGs outside the repo.
+
+### Missing paths and calendar MIME types
+
+This is a static site, not a client-routed SPA. Keep `src/pages/404.astro`:
+Astro emits **top-level `dist/404.html`**, which disables Cloudflare Pages'
+[implicit SPA fallback](https://developers.cloudflare.com/pages/configuration/serving-pages/).
+Without it, every missing path returns the home page with HTTP 200, including
+removed per-show calendar links. A nested 404 would only fix that subtree.
+
+Do not restore the `Content-Type: text/calendar` wildcard in `public/_headers`.
+Pages applies URL-matched header rules even to the HTML custom 404 response.
+Use Pages' native asset MIME types: real `.ics` files are `text/calendar`,
+while the served `404.html` is `text/html`. Keep the calendar cache policy.
+Astro endpoint response headers alone do not configure static hosting headers.
+
+After a deploy, check **GET responses**, not just HEAD or a zero event count:
+
+```bash
+curl -sS -D - https://tylerleonhardt.live/shows/2026-11-27-1930-comedysportz-rec-league-vs-the-pros.ics
+curl -sS -D - https://tylerleonhardt.live/does-not-exist
+curl -sS -D - https://tylerleonhardt.live/shows.ics
+curl -sS -D - https://tylerleonhardt.live/shows/<current-id>.ics
+curl -sS -D - https://tylerleonhardt.live/
+```
+
+Both missing URLs must return **404 `text/html`**, the not-found page, and a
+working home link, never home HTML mislabeled as a calendar. Existing calendar
+URLs must return **200 `text/calendar`**, `BEGIN:VCALENDAR` / `END:VCALENDAR`,
+and the expected `VEVENT` records. Choose a current ID from the real home page
+or parsed show data; an empty feed is valid only when the real data is empty.
+The home page must remain 200. Repeat on `tyler-improv.pages.dev` to distinguish
+Pages behavior from custom-domain rules. Allow a short deployment/cache delay,
+but confirm the original unmodified URLs, not just cache-busted requests.
+
+`tests/build.test.ts` builds into a fresh temporary output directory and checks
+the root 404, recovery link/assets, real calendars and UTC start/end values.
+It does not emulate Cloudflare's routing: verify status and MIME on a Pages
+preview before merging routing/header changes, then verify production again.
 
 ## Custom domain and DNS
 
