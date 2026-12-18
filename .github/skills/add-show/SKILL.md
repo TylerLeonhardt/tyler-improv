@@ -28,13 +28,22 @@ The site displays Seattle Comedy Theater and its Map link when `venue` is omitte
 Batch these confirmations into one short line under **Questions for the owner**,
 listing the affected shows: "Confirm Seattle Comedy Theater for Dec 12 ComedySportz
 and Nov 27 Rec League?" A previously confirmed venue needs no new question.
-Omit `ticketUrl` when no ticket link is supplied.
+Omit `ticketUrl` when no ticket link is supplied or the owner asks to list
+without one. For an existing show, remove the field if the owner asks to remove
+the link. Never use an empty string, `null`, a placeholder, or a URL copied
+from another date. The card hides Tickets while keeping the calendar actions.
 
 Seattle Comedy Theater is at **3509 Fremont Ave N, Seattle, WA 98103**. Its website and
 map links are maintained centrally in `src/lib/shows.ts` (`KNOWN_VENUES` and `KNOWN_VENUE_MAPS`)
 and shown by `src/components/ShowCard.astro`. The stable Google Maps URL is
 https://www.google.com/maps?cid=2517434607297078199. Omit `venue` for this default, or use its exact name;
 both get the map link. Other venues do not inherit it. Do not add a map/address field to show JSON.
+
+For **Dubious Advice**, use `type: "Dubious Advice"` with no `title` override.
+The confirmed venue is Seattle Comedy Theater (omit `venue`, as with
+ComedySportz: Comedy for Everyone). Its usual slot is 9:30 PM Seattle time
+(`"21:30"`); use the owner-supplied time if different. No show art or
+description is needed unless supplied.
 
 No other fields are allowed; typos like `ticketURL` fail validation on purpose.
 
