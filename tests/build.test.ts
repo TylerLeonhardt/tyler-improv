@@ -22,6 +22,33 @@ beforeAll(() => {
 afterAll(() => rmSync(directory, { recursive: true }));
 
 describe("deployable static site", () => {
+	it("declares a crawler-ready link preview backed by a built PNG", () => {
+		const page = read("index.html");
+		const meta = (attribute: "property" | "name", key: string) => {
+			const match = page.match(new RegExp(`<meta ${attribute}="${key}" content="([^"]+)"`));
+			expect(match?.[1], key).toBeTruthy();
+			return match![1];
+		};
+		const url = new URL(meta("property", "og:image"));
+		expect(url.origin).toBe("https://tylerleonhardt.live");
+		expect(url.pathname).toMatch(/\.png$/);
+		expect(meta("name", "twitter:card")).toBe("summary_large_image");
+		expect(meta("name", "twitter:image")).toBe(url.href);
+		expect(meta("name", "twitter:image:alt")).toBe(meta("property", "og:image:alt"));
+		expect(meta("property", "og:image:type")).toBe("image/png");
+
+		const image = readFileSync(join(directory, url.pathname.slice(1)));
+		expect(image.length).toBeLessThan(1_000_000);
+		expect(image.subarray(0, 8).toString("hex")).toBe("89504e470d0a1a0a");
+		expect(image.toString("ascii", 12, 16)).toBe("IHDR");
+		const dimensions = [image.readUInt32BE(16), image.readUInt32BE(20)];
+		expect(dimensions).toEqual([1200, 630]);
+		expect(dimensions.map(String)).toEqual([
+			meta("property", "og:image:width"),
+			meta("property", "og:image:height"),
+		]);
+	});
+
 	it("provides a top-level not-found document for Pages instead of SPA fallback", () => {
 		const page = read("404.html");
 		expect(page).toMatch(/<h1[^>]*>Page not found<\/h1>/);

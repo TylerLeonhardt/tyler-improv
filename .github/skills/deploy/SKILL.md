@@ -111,6 +111,46 @@ the root 404, recovery link/assets, real calendars and UTC start/end values.
 It does not emulate Cloudflare's routing: verify status and MIME on a Pages
 preview before merging routing/header changes, then verify production again.
 
+### Link previews
+
+The December 2026 Slack placeholder came from a missing preview declaration:
+the homepage returned `200` with `og:title` and `og:description`, but no
+`og:image` or Twitter card tags. The only declared icon was `/favicon.svg`
+(`200 image/svg+xml`), not a supported Slack preview image. Recent deployments
+had the same metadata; crawler user agents got the same responses as a browser.
+
+For Slack, iMessage, and Discord, publish a static public PNG or JPEG with a
+direct HTTPS URL on the production host, ideally 1200×630 and under 1 MB. Do
+not rely on favicons, SVG, WebP, or AVIF for preview compatibility. Keep
+`og:image` and `twitter:image` in sync, with accurate type, dimensions, and alt
+text, and use `twitter:card=summary_large_image`. The current card is
+`public/images/link-preview.png`, composed from the site's `tyler-onstage.webp`
+and its warm paper and dark ink palette. Use a new filename if replacing the
+art to avoid stale image caches.
+
+On the PR's Pages deployment and again on production, send actual GET requests
+to the homepage and image with both crawler UAs, and compare with a browser:
+
+```bash
+host=https://tylerleonhardt.live
+for ua in 'Slackbot-LinkExpanding 1.0 (+https://api.slack.com/robots)' \
+          'Slack-ImgProxy (+https://api.slack.com/robots)'; do
+  curl -fsS -A "$ua" "$host/" | grep -oE '<meta[^>]+(og:|twitter:)[^>]+>'
+  curl -fSs -A "$ua" -D - -o /tmp/tyler-link-preview.png "$host/images/link-preview.png"
+  file /tmp/tyler-link-preview.png
+done
+```
+
+Verify direct `200 text/html` and `200 image/png` responses and the actual
+dimensions. On previews, the tags still declare the production URL; fetch
+that URL's path on the preview host to test its unpublished asset. Check
+that `www` redirects to the apex without changing the path. If access differs
+by user agent, inspect bot/hotlink protection, `robots.txt`, redirect rules,
+and response headers such as `Cross-Origin-Resource-Policy`. A matching UA
+is not a request from Slack's network or a rendering test. Slack may cache
+a URL's unfurl for roughly 30 minutes and won't rewrite old messages; try
+a new message with a throwaway query string such as `?v=2` if needed.
+
 ## Custom domain and DNS
 
 - Registrar: Namecheap; DNS hosted in Cloudflare, Free plan.

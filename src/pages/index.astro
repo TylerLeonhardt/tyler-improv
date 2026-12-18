@@ -19,6 +19,8 @@ const { upcoming, past } = splitShows(shows);
 
 const title = "Tyler Leonhardt · Improv";
 const description = "I'm Tyler Leonhardt, a Seattle-based improviser with Seattle Comedy Theater and Dollbrick Improv. Find my show dates, venues, and tickets.";
+const previewImage = new URL("/images/link-preview.png", Astro.site);
+const previewImageAlt = "Tyler Leonhardt, Seattle improv, pictured onstage with his arms outstretched as the audience applauds.";
 ---
 
 <!doctype html>
@@ -38,6 +40,14 @@ const description = "I'm Tyler Leonhardt, a Seattle-based improviser with Seattl
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
 		<meta property="og:url" content={siteUrl} />
+		<meta property="og:image" content={previewImage.href} />
+		<meta property="og:image:type" content="image/png" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content={previewImageAlt} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:image" content={previewImage.href} />
+		<meta name="twitter:image:alt" content={previewImageAlt} />
 	</head>
 	<body>
 		<a class="skip-link" href="#main">Skip to content</a>
