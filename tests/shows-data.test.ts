@@ -64,6 +64,10 @@ describe(`${SHOW_IMAGES_DIR}/`, () => {
 		expect(dupes, "two images for the same type; delete one").toEqual([]);
 	});
 
+	it("resolves the official Dubious Advice artwork by show type", () => {
+		expect(loadShowImages().get(slugify("Dubious Advice"))).toBe("/images/shows/dubious-advice.jpg");
+	});
+
 	it("reports show types without images (info only)", () => {
 		const images = loadShowImages();
 		const missing = [...new Set(loadShows().map((s) => s.type))].filter((t) => !images.has(slugify(t)));

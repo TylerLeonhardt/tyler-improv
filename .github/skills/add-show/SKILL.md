@@ -190,15 +190,21 @@ the thumbnail, so an image is never required.
 2. Allowed extensions: `.jpg`, `.jpeg`, `.png`, `.webp` (lowercase). Only one image per type.
 3. Landscape works best (displayed at 3:2, center-cropped). Keep it **under 1 MB**; resize first, e.g. on macOS:
    `sips -Z 1200 input.jpg --out public/images/shows/<slug>.jpg`
-4. George drops CEO-provided images into `.incoming-photos/` for agents to process, including
-   future show-type images. This folder is ignored staging: never commit it. Inspect the provided
-   assignments, then crop/resize and optimize the needed images into the final asset location.
+4. Drop owner-supplied images into the repository's `.incoming-photos/` folder;
+   agents may not be able to read files outside the repo. This folder is ignored staging:
+   never commit it. Inspect the supplied images and optimize only as needed.
    Show-type images go in `public/images/shows/` using the naming above; bio and hero-carousel
    photos go in `src/assets/photos/` and use Astro's responsive image pipeline with descriptive
    alt text. Delete only the assigned, processed staged originals, then remove
    `.incoming-photos/` if empty; never delete unrelated pending assignments. Commit only
    the final assets. If an image arrives through chat, stage the attachment in `.incoming-photos/`
    and follow the same process.
+
+For wide artwork with lettering near the edges, check the desktop card: the 3:2
+center crop can cut off the title. Pad the canvas to 3:2 with a matching background
+instead of cropping or stretching the art. `public/images/shows/dubious-advice.jpg`
+uses the official 1200x676 artwork with white padding above and below to 1200x800
+(`sips --padToHeightWidth 800 1200 --padColor FFFFFF input.jpg --out output.jpg`).
 
 When one supplied picture is intended for several show types, derive each exact
 slug with `slugify` in `src/lib/shows.ts` and copy the picture to one file per slug;
