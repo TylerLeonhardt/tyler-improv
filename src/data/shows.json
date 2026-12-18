@@ -26,12 +26,14 @@
   {
     "date": "2026-12-18",
     "time": "19:30",
-    "type": "ComedySportz: Comedy for Everyone"
+    "type": "ComedySportz: Comedy for Everyone",
+    "ticketUrl": "https://www.crowdwork.com/e/comedysportz-comedy-for-everyone?date=2026-12-18T19%3A30%3A00"
   },
   {
     "date": "2026-12-18",
     "time": "21:30",
-    "type": "Dubious Advice"
+    "type": "Dubious Advice",
+    "ticketUrl": "https://www.crowdwork.com/e/dubious-advice?date=2026-12-18T21%3A30%3A00"
   },
   {
     "date": "2026-12-31",
