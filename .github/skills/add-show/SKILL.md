@@ -42,8 +42,12 @@ both get the map link. Other venues do not inherit it. Do not add a map/address 
 For **Dubious Advice**, use `type: "Dubious Advice"` with no `title` override.
 The confirmed venue is Seattle Comedy Theater (omit `venue`, as with
 ComedySportz: Comedy for Everyone). Its usual slot is 9:30 PM Seattle time
-(`"21:30"`); use the owner-supplied time if different. No show art or
-description is needed unless supplied.
+(`"21:30"`); use the owner-supplied time if different. Tickets are on
+Crowdwork: `https://www.crowdwork.com/e/dubious-advice?date=<URL-encoded local datetime>`,
+e.g. `https://www.crowdwork.com/e/dubious-advice?date=2026-12-18T21%3A30%3A00`
+for Dec 18, 2026 at 9:30 PM. Store the owner-supplied link verbatim (keep the
+`%3A` encoding); do not construct one from the pattern without the owner's link.
+No show art or description is needed unless supplied.
 
 No other fields are allowed; typos like `ticketURL` fail validation on purpose.
 
