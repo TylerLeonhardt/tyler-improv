@@ -92,6 +92,15 @@ Inspect the assignments, crop/resize and optimize the needed images into `src/as
 1 MB, provide descriptive alt text, and use responsive sizes for site photos. Delete the staged
 originals and `.incoming-photos/` after processing; commit only the final assets.
 
+## Parallel agent sessions
+
+Leave the shared checkout untouched. If worktree creation is permitted, put each
+agent's worktree at a unique path under the gitignored `.redesign-artifacts/`
+directory, not beside the repository. Some sessions cannot create worktrees or
+read files outside the repository. Stage owner-supplied images as described above;
+if worktree creation is denied, use the add-show skill's GitHub API and CI workflow
+instead of retrying.
+
 ## Commands
 
 - `npm test`: validate data + images, unit tests (also `npm run validate` for data only)
