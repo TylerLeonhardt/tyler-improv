@@ -5,8 +5,8 @@ description: Add, edit, or remove a show on Tyler Leonhardt's improv site, or ad
 
 # Add a show
 
-Everything about shows lives in **one file**: `src/data/shows.json`. Images live in
-`public/images/shows/`. You never need to touch any `.astro`, `.ts`, or `.css` file to add a show.
+Show listings live in `src/data/shows.json`. Images live in `public/images/shows/`.
+Adding a listing does not require template or stylesheet changes.
 
 ## 1. Gather the facts (ask if anything required is missing; never guess)
 
@@ -42,6 +42,11 @@ map links are maintained centrally in `src/lib/shows.ts` (`KNOWN_VENUES` and `KN
 and shown by `src/components/ShowCard.astro`. The stable Google Maps URL is
 https://www.google.com/maps?cid=2517434607297078199. Omit `venue` for this default, or use its exact name;
 both get the map link. Other venues do not inherit it. Do not add a map/address field to show JSON.
+
+For a confirmed non-default venue, add or update the supplied street address and exact Map URL
+in `KNOWN_VENUE_ADDRESSES` and `KNOWN_VENUE_MAPS`, keyed by the exact venue name. Check all
+listings that use that name: the shared address appears on their cards and in calendar locations.
+A Map URL is not a ticket URL.
 
 For **Dubious Advice**, use `type: "Dubious Advice"` with no `title` override.
 The confirmed venue is Seattle Comedy Theater (omit `venue`, as with

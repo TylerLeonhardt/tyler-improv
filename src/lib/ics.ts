@@ -48,6 +48,10 @@ export function eventDescription(show: Show, siteUrl: string): string {
 	return lines.join("\n");
 }
 
+function eventLocation(show: Show): string {
+	return show.venueAddress ? `${show.venue}, ${show.venueAddress}` : show.venue;
+}
+
 function vevent(show: Show, siteUrl: string, stamp: Date): string[] {
 	return [
 		"BEGIN:VEVENT",
@@ -56,7 +60,7 @@ function vevent(show: Show, siteUrl: string, stamp: Date): string[] {
 		`DTSTART:${icsDate(show.start)}`,
 		`DTEND:${icsDate(show.end)}`,
 		`SUMMARY:${icsEscape(eventSummary(show))}`,
-		`LOCATION:${icsEscape(show.venue)}`,
+		`LOCATION:${icsEscape(eventLocation(show))}`,
 		`DESCRIPTION:${icsEscape(eventDescription(show, siteUrl))}`,
 		`URL:${show.ticketUrl ?? siteUrl}`,
 		"END:VEVENT",
@@ -113,7 +117,7 @@ export function googleCalendarUrl(show: Show, siteUrl: string): string {
 		text: eventSummary(show),
 		dates: `${icsDate(show.start)}/${icsDate(show.end)}`,
 		details: eventDescription(show, siteUrl),
-		location: show.venue,
+		location: eventLocation(show),
 	});
 	return `https://calendar.google.com/calendar/render?${params}`;
 }

@@ -30,6 +30,12 @@ const when = formatParts(show);
 					</time>
 					<span aria-hidden="true"> · </span>
 					{show.venueUrl ? <a href={show.venueUrl}>{show.venue}</a> : <span>{show.venue}</span>}
+					{show.venueAddress && (
+						<>
+							<span aria-hidden="true"> · </span>
+							<span>{show.venueAddress}</span>
+						</>
+					)}
 					{show.venueMapUrl && (
 						<>
 							<span aria-hidden="true"> · </span>

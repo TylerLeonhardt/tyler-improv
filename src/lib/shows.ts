@@ -18,6 +18,11 @@ export const KNOWN_VENUES: Record<string, string> = {
 
 export const KNOWN_VENUE_MAPS: Record<string, string> = {
 	"Seattle Comedy Theater": "https://www.google.com/maps?cid=2517434607297078199",
+	Vermillion: "https://maps.app.goo.gl/2b8xZC3EmkPS3qy96",
+};
+
+export const KNOWN_VENUE_ADDRESSES: Record<string, string> = {
+	Vermillion: "1508 11th Ave, Seattle, WA 98122",
 };
 
 function isRealDate(value: string): boolean {
@@ -80,6 +85,7 @@ export interface Show extends RawShow {
 	venue: string;
 	venueUrl?: string;
 	venueMapUrl?: string;
+	venueAddress?: string;
 	start: Date;
 	end: Date;
 }
@@ -180,6 +186,7 @@ export function parseShows(raw: unknown): Show[] {
 			venue,
 			venueUrl: KNOWN_VENUES[venue],
 			venueMapUrl: KNOWN_VENUE_MAPS[venue],
+			venueAddress: KNOWN_VENUE_ADDRESSES[venue],
 			start,
 			end,
 		};
