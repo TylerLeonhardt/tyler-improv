@@ -46,6 +46,18 @@ describe("ics", () => {
 		expect(ics).not.toContain("BEGIN:VEVENT");
 	});
 
+	it("includes a confirmed venue address in both calendar formats without using the map as a ticket URL", () => {
+		const [vermillion] = parseShows([{ date: "2030-01-11", time: "19:00", type: "Dollbrick Improv", venue: "Vermillion" }]);
+		expect(vermillion.venueMapUrl).toBe("https://maps.app.goo.gl/2b8xZC3EmkPS3qy96");
+		expect(vermillion.ticketUrl).toBeUndefined();
+		const location = "Vermillion, 1508 11th Ave, Seattle, WA 98122";
+		const ics = buildCalendar([vermillion], site).replace(/\r\n[ \t]/g, "");
+		expect(ics).toContain(`\r\nLOCATION:${icsEscape(location)}\r\n`);
+		expect(ics).toContain(`\r\nURL:${site}\r\n`);
+		expect(ics).not.toContain(vermillion.venueMapUrl);
+		expect(new URL(googleCalendarUrl(vermillion, site)).searchParams.get("location")).toBe(location);
+	});
+
 	it("builds a Google Calendar link", () => {
 		const url = new URL(googleCalendarUrl(show, site));
 		expect(url.searchParams.get("dates")).toBe("20300112T033000Z/20300112T050000Z");
