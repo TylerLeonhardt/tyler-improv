@@ -32,6 +32,10 @@ Omit `ticketUrl` when no ticket link is supplied or the owner asks to list
 without one. For an existing show, remove the field if the owner asks to remove
 the link. Never use an empty string, `null`, a placeholder, or a URL copied
 from another date. The card hides Tickets while keeping the calendar actions.
+When the owner supplies the full ticket or RSVP URL later, match the existing
+show by date, time, and title or type. Add `ticketUrl` to that same entry
+verbatim, then validate and ship the edit through a PR. On the preview, verify
+that the Tickets button now points to the supplied URL.
 
 Seattle Comedy Theater is at **3509 Fremont Ave N, Seattle, WA 98103**. Its website and
 map links are maintained centrally in `src/lib/shows.ts` (`KNOWN_VENUES` and `KNOWN_VENUE_MAPS`)
